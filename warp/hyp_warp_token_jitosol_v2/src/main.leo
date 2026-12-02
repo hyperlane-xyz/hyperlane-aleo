@@ -209,11 +209,11 @@ program hyp_warp_token_jitosol_v2.aleo {
     // This can be changed by the contract owner specified in the `app_metadata`.
     mapping remote_routers: u32 => RemoteRouter;
 
-    // Mapping to iterate all remote router entries
+    // Dense enumeration of active remote router domains.
     // From an index to the destination domain
     mapping remote_router_iter: u32 => u32;
 
-    // Mapping to get total amount of inserted routes
+    // Number of active remote routers.
     mapping remote_router_length: bool => u32;
 
     // Metadata stores necessary information about the program.
@@ -223,6 +223,9 @@ program hyp_warp_token_jitosol_v2.aleo {
 
     // Admin pause mapping to pause the bridging activity
     storage pause: bool;
+
+    // Reverse index for active routes. Existing deployments must migrate their enumeration first.
+    mapping remote_router_index: u32 => u32;
 
     @custom
     constructor() {
@@ -326,6 +329,7 @@ program hyp_warp_token_jitosol_v2.aleo {
             if !remote_routers.contains(destination) {
                 let current_length = remote_router_length.get_or_use(true, 0u32);
                 remote_router_iter.set(current_length, destination);
+                remote_router_index.set(destination, current_length);
                 remote_router_length.set(true, current_length + 1);
             }
             remote_routers
@@ -339,7 +343,22 @@ program hyp_warp_token_jitosol_v2.aleo {
             let state = app_metadata.get(true);
             assert_eq(state.token_owner, caller);
 
+            assert(remote_routers.contains(destination));
+            let index = remote_router_index.get(destination);
+            let length = remote_router_length.get(true);
+            assert(index < length);
+            assert_eq(remote_router_iter.get(index), destination);
+
+            let last_index = length - 1u32;
+            let last_domain = remote_router_iter.get(last_index);
+            if index != last_index {
+                remote_router_iter.set(index, last_domain);
+                remote_router_index.set(last_domain, index);
+            }
+            remote_router_iter.remove(last_index);
+            remote_router_index.remove(destination);
             remote_routers.remove(destination);
+            remote_router_length.set(true, last_index);
         };
     }
 
