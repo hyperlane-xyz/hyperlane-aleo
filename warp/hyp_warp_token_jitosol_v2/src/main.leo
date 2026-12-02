@@ -244,7 +244,7 @@ program hyp_warp_token_jitosol_v2.aleo {
     }
 
     // Initialize the Synthetic token.
-    // Whoever calls this function will be set as the owner
+    // Only the current edition's deployer can initialize and becomes the configuration owner.
     // `name`, `symbol` and `decimals` are directly passed to the `register_token` transition.
     fn init(
         public program_id: [u8; 128],
@@ -262,6 +262,8 @@ program hyp_warp_token_jitosol_v2.aleo {
 
         let register_future: Final = hyp_mailbox.aleo::register_application(program_id);
         return final {
+            assert_eq(caller, std::ctx::program_owner());
+
             // Token can only be initialized once
             let initialized: bool = app_metadata.contains(true);
             assert_eq(initialized, false);
