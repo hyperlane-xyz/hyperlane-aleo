@@ -343,22 +343,23 @@ program hyp_warp_token_jitosol_v2.aleo {
             let state = app_metadata.get(true);
             assert_eq(state.token_owner, caller);
 
-            assert(remote_routers.contains(destination));
-            let index = remote_router_index.get(destination);
-            let length = remote_router_length.get(true);
-            assert(index < length);
-            assert_eq(remote_router_iter.get(index), destination);
+            if remote_routers.contains(destination) {
+                let index = remote_router_index.get(destination);
+                let length = remote_router_length.get(true);
+                assert(index < length);
+                assert_eq(remote_router_iter.get(index), destination);
 
-            let last_index = length - 1u32;
-            let last_domain = remote_router_iter.get(last_index);
-            if index != last_index {
-                remote_router_iter.set(index, last_domain);
-                remote_router_index.set(last_domain, index);
+                let last_index = length - 1u32;
+                let last_domain = remote_router_iter.get(last_index);
+                if index != last_index {
+                    remote_router_iter.set(index, last_domain);
+                    remote_router_index.set(last_domain, index);
+                }
+                remote_router_iter.remove(last_index);
+                remote_router_index.remove(destination);
+                remote_routers.remove(destination);
+                remote_router_length.set(true, last_index);
             }
-            remote_router_iter.remove(last_index);
-            remote_router_index.remove(destination);
-            remote_routers.remove(destination);
-            remote_router_length.set(true, last_index);
         };
     }
 
