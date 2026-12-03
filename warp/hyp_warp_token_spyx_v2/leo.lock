@@ -1,0 +1,54 @@
+{
+  "version": 3,
+  "git": [],
+  "network": [
+    {
+      "name": "hyp_dispatch_proxy.aleo",
+      "network": "mainnet",
+      "edition": 1,
+      "checksum": "0314caf2a94cb9ce3e39774b408a4464588dea5a4097e6d94567fc5eeefad63a"
+    },
+    {
+      "name": "hyp_hook_manager.aleo",
+      "network": "mainnet",
+      "edition": 1,
+      "checksum": "1b1c6bebd144afa63f6f325b4c80dd1be3d540c6f614b05bbfd3693e946a9f05"
+    },
+    {
+      "name": "hyp_ism_manager.aleo",
+      "network": "mainnet",
+      "edition": 0,
+      "checksum": "ec4cb546eafe18a3078a1cc6ea5aa50ad4bfd2862ab47d1b0387236d2483c74e"
+    },
+    {
+      "name": "hyp_mailbox.aleo",
+      "network": "mainnet",
+      "edition": 0,
+      "checksum": "6226062b8821a0b2e23f5587728acfba7a0565d40f14f58ff26638a13a02f609"
+    },
+    {
+      "name": "hyp_multisig_core.aleo",
+      "network": "mainnet",
+      "edition": 0,
+      "checksum": "4d94eca513a3348ff8247ca22b8d1b1f1b8f4f72e34f5bb93ccf5179ebc33bdb"
+    },
+    {
+      "name": "shield_arc22_freezelist.aleo",
+      "network": "mainnet",
+      "edition": 0,
+      "checksum": "af2474178a917ec9ee6c7bd11ec7133ccd781e6110ed51ba7909cf047d62da43"
+    },
+    {
+      "name": "shield_arc22_multisig_core.aleo",
+      "network": "mainnet",
+      "edition": 0,
+      "checksum": "e2f628a06a964f0ae895d965d3c36933175c6f7a42d9cdce865c845728b1d1ea"
+    },
+    {
+      "name": "shield_arc22_spyx.aleo",
+      "network": "mainnet",
+      "edition": 1,
+      "checksum": "e25bbb9f4338ee29687314f4d3c26daaabc5d5f84393199bc4fe3c082d137bf9"
+    }
+  ]
+}
